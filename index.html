@@ -19,7 +19,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
   --ink:color-mix(in srgb,var(--acc) 15%,#1d211d); --ink2:color-mix(in srgb,var(--acc) 25%,#5f655e);
   --line:#ebe4d0; --tape1:color-mix(in srgb,var(--acc) 45%,#ffffff);
   --paper:#fffdf6; --paperInk:#2b2b33;
-  --accSoft:color-mix(in srgb,var(--acc) 12%,var(--card));
+  --accSoft:color-mix(in srgb,var(--acc) 12%,#fffdf7);
   --acc2:color-mix(in srgb,var(--acc) 72%,var(--ink));
   --f-head:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
   --f-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -292,7 +292,7 @@ const tm=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const hhmm=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 const fmtDate=s=>{const d=parse(s);return `${DAYF[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
-function hijri(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d),g=t=>parseInt(p.find(x=>x.type===t).value,10);const n=['Muharram','Safar','Rabiulawal','Rabiulakhir','Jumadilawal','Jumadilakhir','Rajab','Syakban','Ramadan','Syawal','Zulkaidah','Zulhijah'];return g('day')+' '+n[g('month')-1]+' '+g('year')+' H'}catch(e){return ''}}
+function hijri(d){try{return new Intl.DateTimeFormat('id-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d).replace(/\s*H$/,'')+' H'}catch(e){return ''}}
 
 /* ===== data ===== */
 const BASE_CATS=[['🍱','Makanan'],['🚌','Transportasi'],['🧴','Kebutuhan pribadi'],['✨','Skincare'],['🩺','Kesehatan'],['📚','Pendidikan'],['🏠','Kebutuhan rumah'],['👪','Kebutuhan keluarga'],['🤲','Sedekah'],['🧋','Jajan & hiburan'],['🍳','Dapur'],['🏫','SPP & sekolah'],['🧒','Jajan anak'],['💡','Listrik & tagihan'],['🤝','Arisan'],['💌','Kondangan'],['🌸','Lain-lain']];
