@@ -1,1 +1,15 @@
-{"name":"My Little Life Planner","short_name":"Life Planner","lang":"id","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#faf6ec","theme_color":"#faf6ec","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+  "name": "My Little Life Planner",
+  "short_name": "Life Planner",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "id",
+  "background_color": "#faf6ec",
+  "theme_color": "#faf6ec",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
